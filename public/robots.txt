@@ -1,5 +1,4 @@
-
 User-agent: *
 Allow: /
 
-Sitemap: https://shantanu-portfolio-2389.netlify.app/sitemap.xml
+Sitemap: https://shantanumishra.netlify.app/sitemap.xml
