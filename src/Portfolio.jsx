@@ -290,7 +290,7 @@ export default function Portfolio() {
 
       <nav className="fixed left-0 top-0 z-40 w-full border-b border-[var(--border)] bg-[var(--panel)]/80 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-          <a href="#home" className="text-2xl font-bold tracking-wide" aria-label="Go to home">Shantanu<span className="text-emerald-500 dark:text-emerald-300">.</span></a>
+          <a href="#home" className="text-2xl font-bold tracking-wide" aria-label="Go to home">Shantanu Mishra<span className="text-emerald-500 dark:text-emerald-300"></span></a>
           <div className="hidden gap-8 text-sm text-[var(--text)]/90 md:flex">{["Home", "About", "Skills", "Projects", "Contact"].map((item) => (<a key={item} href={`#${item.toLowerCase()}`} className="nav-link">{item}</a>))}</div>
           <div className="flex items-center gap-3">
             <button type="button" onClick={() => setTheme((current) => (current === "dark" ? "light" : "dark"))} className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--theme-btn-border)] bg-[var(--theme-btn-bg)] text-[var(--theme-btn-text)] shadow-lg backdrop-blur-md transition duration-300 hover:border-emerald-500 hover:text-emerald-500" aria-label={`Switch to ${accentLabel} theme`}>
