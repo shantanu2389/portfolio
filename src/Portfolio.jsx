@@ -221,7 +221,7 @@ export default function Portfolio() {
     return () => observer.disconnect();
   }, []);
 
-  
+
 
   useEffect(() => {
     const handlePointerEnter = (event) => {
@@ -276,7 +276,7 @@ export default function Portfolio() {
 
   return (
     <div className="min-h-screen scroll-smooth bg-[var(--surface)] font-sans text-[var(--text)]">
-     
+
       <div className="loader" aria-hidden="true" data-loaded={isLoaded}>
         <div className="loader-shell">
           <span className="loader-dot" />
@@ -284,6 +284,7 @@ export default function Portfolio() {
           <span className="loader-dot" />
         </div>
       </div>
+
       <div className="particle-layer" aria-hidden="true">{Array.from({ length: 18 }).map((_, index) => (<span key={index} className="particle" />))}</div>
       <div className="blob blob-one" aria-hidden="true" />
       <div className="blob blob-two" aria-hidden="true" />
@@ -305,18 +306,25 @@ export default function Portfolio() {
 
         {/* Responsive Mobile Menu Panel */}
         {isMobileMenuOpen && (
-          <div className="fixed left-0 top-[73px] z-30 w-full border-b border-[var(--border)] bg-[var(--panel)]/95 py-6 shadow-xl backdrop-blur-xl md:hidden transition-all duration-300 animate-fadeIn">
-            <div className="flex flex-col items-center gap-6 text-base font-medium">
-              {["Home", "About", "Skills", "Projects", "Contact"].map((item) => (
-                <a
-                  key={item}
-                  href={`#${item.toLowerCase()}`}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="nav-link w-fit py-1 text-center"
-                >
-                  {item}
-                </a>
-              ))}
+          <div className="mobile-menu md:hidden">
+            <div className="mobile-menu-inner">
+              <p className="mobile-menu-label">NAVIGATION</p>
+
+              {["Home", "About", "Skills", "Projects", "Contact"].map(
+                (item, index) => (
+                  <a
+                    key={item}
+                    href={`#${item.toLowerCase()}`}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="mobile-menu-link"
+                  >
+                    <span>{item}</span>
+                    <span className="mobile-menu-number">
+                      0{index + 1}
+                    </span>
+                  </a>
+                )
+              )}
             </div>
           </div>
         )}
@@ -337,12 +345,12 @@ export default function Portfolio() {
           <div className="reveal flex justify-center" style={{ "--reveal-delay": "120ms" }}>
             <div className="relative w-full max-w-md" onMouseMove={handleTiltMove} onMouseLeave={handleTiltLeave}>
               <div className="absolute inset-0 rounded-full bg-emerald-400/25 blur-3xl" />
-              <article className="tilt-card card-surface relative flex h-[420px] w-full flex-col items-center justify-center p-8 shadow-2xl" style={{ transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)` }}>
+              <article className="tilt-card card-surface relative flex min-h-[420px] h-auto w-full flex-col items-center justify-center gap-2 p-6 sm:p-8 shadow-2xl" style={{ transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)` }}>
                 <div className="glow-ring absolute inset-4 rounded-3xl border border-emerald-500/20 dark:border-emerald-400/20" />
                 <img src={githubProfile?.avatar_url || heroPortfolio} alt={githubProfile?.name || "Shantanu Mishra"} className="h-40 w-40 rounded-full border-4 border-emerald-500 dark:border-emerald-300 object-cover shadow-lg" />
                 <h2 className="mt-8 text-3xl font-bold">Shantanu Mishra</h2>
                 <p className="mt-2 text-center text-[var(--muted)]">Frontend Developer • React Enthusiast</p>
-                <div className="mt-8 flex flex-wrap justify-center gap-3">{["React", "Tailwind", "UI Design"].map((tag) => (<span key={tag} className="rounded-full border border-[var(--border)] bg-[var(--tag-bg)] text-[var(--tag-text)] px-3 py-1 text-sm font-medium">{tag}</span>))}</div>
+                <div className="mt-8 flex w-full flex-wrap items-center justify-center gap-3 px-2">{["React", "Tailwind", "UI Design"].map((tag) => (<span key={tag} className="rounded-full border border-[var(--border)] bg-[var(--tag-bg)] text-[var(--tag-text)] px-3 py-1 text-sm font-medium">{tag}</span>))}</div>
               </article>
             </div>
           </div>

@@ -123,3 +123,136 @@ body {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
   .reveal { opacity: 1; transform: none; }
 }
+/* =================================
+   MOBILE PROFILE CARD FIX
+================================= */
+
+.tilt-card {
+  height: auto !important;
+  min-height: 420px;
+  padding: 24px;
+  overflow: visible;
+}
+
+.tilt-card h2 {
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.tilt-card p {
+  max-width: 100%;
+  text-align: center;
+}
+
+.tilt-card img {
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .tilt-card {
+    min-height: 420px;
+    padding: 24px 18px;
+  }
+
+  .tilt-card .glow-ring {
+    inset: 10px;
+  }
+
+  .tilt-card img {
+    width: 140px;
+    height: 140px;
+  }
+
+  .tilt-card h2 {
+    font-size: 2rem;
+    margin-top: 20px;
+  }
+
+  .tilt-card p {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .tilt-card > div:last-child {
+    margin-top: 22px;
+  }
+}
+
+/* =================================
+   MOBILE NAVIGATION FIX
+================================= */
+
+.mobile-menu {
+  position: fixed;
+  top: 73px;
+  left: 0;
+  right: 0;
+  z-index: 50;
+
+  max-height: calc(100dvh - 73px);
+  overflow-y: auto;
+
+  background: var(--panel);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+
+  animation: mobileMenuEnter 0.25s ease-out;
+}
+
+.mobile-menu-inner {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 24px 28px;
+}
+
+.mobile-menu-label {
+  margin-bottom: 14px;
+  color: #6ee7b7;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+}
+
+.mobile-menu-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  width: 100%;
+  padding: 17px 4px;
+
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 600;
+
+  border-bottom: 1px solid var(--border);
+
+  transition: color 0.2s ease;
+}
+
+.mobile-menu-link:hover,
+.mobile-menu-link:active {
+  color: #6ee7b7;
+}
+
+.mobile-menu-number {
+  color: #6ee7b7;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+
+@keyframes mobileMenuEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
