@@ -22,7 +22,7 @@ const Linkedin = Globe;
 import heroPortfolio from "../assets/hero-portfolio.png";
 
 const githubUrl = "https://github.com/shantanu2389";
-const linkedinUrl = "https://www.linkedin.com/in/shantanu-mishra-15391a3ba/";
+const linkedinUrl ="https://www.linkedin.com/in/shantanu-mishra-/";
 const xUrl = "https://x.com/shantanu_m53836";
 
 const phrases = ["Frontend Developer", "React Developer", "UI Designer"];
