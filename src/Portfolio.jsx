@@ -25,12 +25,30 @@ const githubUrl = "https://github.com/shantanu2389";
 const linkedinUrl ="https://www.linkedin.com/in/shantanu-mishra-/";
 const xUrl = "https://x.com/shantanu_m53836";
 
-const phrases = ["Frontend Developer", "React Developer", "UI Designer"];
+const phrases = [
+  "Software Developer",
+  "Full-Stack Developer",
+  "Backend Developer",
+  "AI Application Builder",
+  "B.Tech CSE Student"
+];
 
 const timeline = [
-  { year: "2024", title: "Started Web Development", detail: "Learned HTML, CSS, JavaScript, and the fundamentals of responsive design." },
-  { year: "2025", title: "Built React & Tailwind Projects", detail: "Created interactive apps, polished UIs, and practical portfolio pieces." },
-  { year: "2026", title: "Focused on Premium Frontend Experiences", detail: "Blending smooth animation, thoughtful UX, and clean component architecture." },
+  {
+    year: "2024",
+    title: "Started Programming",
+    detail: "Built foundations in programming, HTML, CSS, JavaScript, and problem solving."
+  },
+  {
+    year: "2025",
+    title: "Explored Web Development",
+    detail: "Developed interactive web projects and learned React, databases, and backend fundamentals."
+  },
+  {
+    year: "2026",
+    title: "Building Full-Stack Systems",
+    detail: "Working on ERP, HRMS, AI privacy applications, APIs, databases, and deployment workflows."
+  }
 ];
 
 const techStack = [
@@ -74,9 +92,9 @@ const stats = [
 ];
 
 const highlights = [
-  "Modern, responsive layouts built for every screen size.",
-  "Smooth animations, glowing accents, and premium UI details.",
-  "Clear React architecture with a focus on performance and polish.",
+  "Building full-stack applications with modern frontend and backend technologies.",
+  "Developing APIs, authentication systems, database-driven platforms, and scalable workflows.",
+  "Exploring AI applications, data privacy, Docker, Redis, and software architecture."
 ];
 
 export default function Portfolio() {
@@ -329,7 +347,7 @@ export default function Portfolio() {
             <p className="mb-4 text-sm uppercase tracking-[0.35em] text-[var(--accent)] font-semibold">Available for freelance</p>
             <h1 className="mb-5 text-5xl font-black leading-tight md:text-7xl">Hi, I&apos;m <span className="text-[var(--accent)]">Shantanu Mishra</span></h1>
             <p className="text-xl font-semibold text-[var(--accent-strong)]">{typedText}<span className="animate-pulse">|</span></p>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-[var(--muted)]">I build modern frontend experiences with smooth animation, React, and a strong eye for detail.</p>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-[var(--muted)]">I build full-stack applications, backend systems, APIs, and AI-powered solutions while creating modern, responsive user experiences.</p>
             <ul className="mt-6 grid gap-3 text-sm text-[var(--text)]">{highlights.map((item) => (<li key={item} className="flex items-start gap-3 rounded-xl border border-[var(--border)] bg-[var(--panel)] p-3 shadow-lg shadow-[var(--shadow-color)]"><span className="mt-2 h-2.5 w-2.5 rounded-full bg-[var(--accent)]" /><span>{item}</span></li>))}</ul>
             <div className="mt-10 flex flex-wrap gap-4"><a href="#projects" className="primary-button">View Projects <ArrowUpRight size={18} /></a><a href="/resume.docx" download="Shantanu_Mishra_Resume.docx" className="secondary-button"><Download size={18} />Download Resume</a><a href={githubUrl} target="_blank" rel="noreferrer" className="secondary-button"><Github size={18} />GitHub</a>
               <a
@@ -352,8 +370,8 @@ export default function Portfolio() {
                 <div className="glow-ring absolute inset-4 rounded-3xl border border-[var(--border-strong)]" />
                 <img src={githubProfile?.avatar_url || heroPortfolio} alt={githubProfile?.name || "Shantanu Mishra"} className="h-40 w-40 rounded-full border-4 border-[var(--accent)] object-cover shadow-lg" />
                 <h2 className="mt-8 text-3xl font-bold">Shantanu Mishra</h2>
-                <p className="mt-2 text-center text-[var(--muted)]">Frontend Developer • React Enthusiast</p>
-                <div className="mt-8 flex w-full flex-wrap items-center justify-center gap-3 px-2">{["React", "Tailwind", "UI Design"].map((tag) => (<span key={tag} className="rounded-full border border-[var(--border)] bg-[var(--tag-bg)] text-[var(--tag-text)] px-3 py-1 text-sm font-medium">{tag}</span>))}</div>
+                <p className="mt-2 text-center text-[var(--muted)]">Software Developer • Full-Stack Development</p>
+                <div className="mt-8 flex w-full flex-wrap items-center justify-center gap-3 px-2">{["React", "Node.js", "PostgreSQL", "AI"].map((tag) => (<span key={tag} className="rounded-full border border-[var(--border)] bg-[var(--tag-bg)] text-[var(--tag-text)] px-3 py-1 text-sm font-medium">{tag}</span>))}</div>
               </article>
             </div>
           </div>
@@ -365,7 +383,14 @@ export default function Portfolio() {
           <article className="card-surface p-7">
             <p className="mb-3 text-sm uppercase tracking-[0.35em] text-[var(--accent)] font-semibold">About Me</p>
             <h2 className="mb-5 text-4xl font-bold md:text-5xl">Learning, building, and polishing modern interfaces.</h2>
-            <p className="text-lg leading-relaxed text-[var(--muted)]">I’m a passionate frontend learner from Dera Bassi, creating modern interfaces with React, JavaScript, and thoughtful design choices. I focus on clarity, visual polish, and smooth user experiences that feel premium.</p>
+            <p className="text-lg leading-relaxed text-[var(--muted)]">
+  I'm Shantanu Mishra, a B.Tech Computer Science and Engineering
+  student and software developer interested in building practical
+  digital products. I work across frontend engineering, backend
+  development, APIs, database systems, and AI-related applications.
+  I enjoy solving real-world problems, exploring new technologies,
+  and continuously improving my software engineering skills.
+</p>
             <ul className="mt-6 grid gap-3 text-[var(--text)]">{["Current focus: React ecosystem, modern UI patterns, and interactive design.", "Fun fact: I enjoy turning ideas into small, delightful experiences.", "Learning journey: from HTML/CSS basics to portfolio-grade interfaces and animation.", "Coding hours: focused practice, building projects and refining every detail."].map((item) => (<li key={item} className="rounded-xl border border-[var(--border)] bg-[var(--panel)] p-3">{item}</li>))}</ul>
           </article>
           <article id="stats-section" className="grid gap-6 md:grid-cols-2">{stats.map((stat, index) => (<div key={stat.label} className="reveal card-surface p-6" style={{ "--reveal-delay": `${index * 90}ms` }}><p className="text-4xl font-black text-[var(--accent)]">{stat.label === "Hours Coding" ? `${counts[1]}+` : stat.label === "Technologies" ? `${counts[2]}+` : stat.label === "Years Learning" ? `${counts[3]}+` : `${counts[0]}+`}</p><p className="mt-2 text-[var(--muted)]">{stat.label}</p></div>))}</article>
