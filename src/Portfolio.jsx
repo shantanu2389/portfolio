@@ -60,41 +60,27 @@ const techStack = [
   { name: "UI Design", icon: MonitorSmartphone },
 ];
 
-
 const projects = [
   {
-    title: "ERP Portal",
-    desc: "College management platform with student and teacher portals, attendance management, authentication and administrative workflows.",
-    tech: "Node.js, Prisma, PostgreSQL, Redis",
-    github: "https://github.com/shantanu2389/ERP",
-    caseStudy:
-      "Building an integrated college ERP platform to simplify student management, attendance tracking and academic workflows.",
-  },
-  {
     title: "WORKPLUSE",
-    desc: "HRMS platform designed to manage employees, onboarding, attendance, payroll and organizational workflows.",
-    tech: "NestJS, PostgreSQL, Prisma, Redis",
-    github: "https://github.com/shantanu2389/workpulse",
-    caseStudy:
-      "Developing an employee management system with role-based access, employee accounts and attendance workflows.",
+    category: "HRMS & Employee Management",
+    desc: "An HRMS platform designed to streamline employee onboarding, attendance tracking, authentication and payroll workflows.",
+    tech: ["NestJS", "PostgreSQL", "Prisma", "Redis"],
+    github: "https://github.com/shantanu2389/WORKPLUSE-",
+    status: "In Development",
+    featured: true,
   },
   {
-    title: "SmartWiFiGuard",
-    desc: "A Python-based application focused on WiFi monitoring and network security.",
-    tech: "Python",
-    github: "https://github.com/shantanu2389/SmartWifiGuard",
-    caseStudy:
-      "A practical software project exploring network monitoring and security using Python.",
-  },
-  {
-    title: "Solar System Project",
-    desc: "Interactive solar system visualization exploring 3D web experiences.",
-    tech: "Three.js, JavaScript",
-    github: "https://github.com/shantanu2389/solar-system-project",
-    caseStudy:
-      "An interactive visualization project focused on 3D rendering and web-based experiences.",
+    title: "ERP Portal",
+    category: "College Management System",
+    desc: "A college ERP platform featuring student and teacher portals, attendance management, authentication and administrative workflows.",
+    tech: ["Node.js", "Prisma", "PostgreSQL", "Redis"],
+    github: "https://github.com/shantanu2389/ERP",
+    status: "In Development",
+    featured: true,
   },
 ];
+
 
 
 const stats = [
@@ -327,7 +313,7 @@ export default function Portfolio() {
       <div className="blob blob-two" aria-hidden="true" />      <nav className="fixed left-0 top-0 z-40 w-full border-b border-[var(--border)] bg-[var(--panel)]/80 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
           <a href="#home" className="text-2xl font-bold tracking-wide" aria-label="Go to home">Shantanu Mishra<span className="text-[var(--accent)]"></span></a>
-          <div className="hidden gap-8 text-sm text-[var(--text)]/90 md:flex">{["Home", "About", "Skills", "Projects", "Contact"].map((item) => (<a key={item} href={`#${item.toLowerCase()}`} className="nav-link">{item}</a>))}</div>
+          <div className="hidden gap-8 text-sm text-[var(--text)]/90 md:flex">{["Home", "About", "Skills", "Projects", "Experience", "Contact"].map((item) => (<a key={item} href={`#${item.toLowerCase()}`} className="nav-link">{item}</a>))}</div>
           <div className="flex items-center gap-3">
             <button type="button" onClick={() => setTheme((current) => (current === "dark" ? "light" : "dark"))} className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--theme-btn-border)] bg-[var(--theme-btn-bg)] text-[var(--theme-btn-text)] shadow-lg backdrop-blur-md transition duration-300 hover:border-[var(--accent)] hover:text-[var(--accent)]" aria-label={`Switch to ${accentLabel} theme`}>
               <SunMoon size={16} />
@@ -343,7 +329,7 @@ export default function Portfolio() {
           <div className="mobile-menu md:hidden">
             <div className="mobile-menu-inner">
               <p className="mobile-menu-label">NAVIGATION</p>
-              {["Home", "About", "Skills", "Projects", "Contact"].map((item, index) => (
+              {["Home", "About", "Skills", "Projects", "Experience", "Contact"].map((item, index) => (
                 <a key={item} href={`#${item.toLowerCase()}`} onClick={() => setIsMobileMenuOpen(false)} className="mobile-menu-link">
                   <span>{item}</span>
                   <span className="mobile-menu-number">0{index + 1}</span>
@@ -440,47 +426,200 @@ export default function Portfolio() {
         </div>
       </section>
 
-      <section id="projects" className="bg-[var(--surface-alt)]/60 border-y border-[var(--border)] px-6 py-24">
+
+      <section
+        id="projects"
+        className="bg-[var(--surface-alt)]/60 border-y border-[var(--border)] px-6 py-24"
+      >
         <div className="reveal mx-auto max-w-6xl">
-          <p className="mb-3 text-sm uppercase tracking-[0.35em] text-[var(--accent)] font-semibold">Real Projects</p>
-          <h2 className="mb-14 text-4xl font-bold md:text-5xl">Showcase cards with live preview and case studies</h2>
-          <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+
+          <p className="mb-3 text-sm uppercase tracking-[0.35em] text-[var(--accent)] font-semibold">
+            Selected Work
+          </p>
+
+          <h2 className="mb-4 text-4xl font-bold md:text-5xl">
+            Projects I've Built
+          </h2>
+
+          <p className="mb-14 max-w-2xl text-[var(--muted)]">
+            A selection of personal projects where I explore full-stack
+            development, backend engineering and practical software solutions.
+          </p>
+
+          <div className="grid gap-8 md:grid-cols-2">
+
             {projects.map((project, index) => (
-              <article key={project.title} className="project-card reveal card-surface overflow-hidden flex flex-col justify-between" style={{ "--reveal-delay": `${index * 90}ms` }}>
-                <div className="flex h-52 items-center justify-center bg-[var(--surface-alt)] border-b border-[var(--border)]">
-                  <MonitorSmartphone className="text-[var(--text)]" size={54} />
+              <article
+                key={project.title}
+                className="project-card reveal card-surface flex flex-col overflow-hidden"
+                style={{ "--reveal-delay": `${index * 100}ms` }}
+              >
+
+                <div className="flex h-52 items-center justify-center border-b border-[var(--border)] bg-[var(--surface-alt)]">
+                  <Code2 size={58} className="text-[var(--accent)]" />
                 </div>
-                <div className="p-6 flex-grow flex flex-col justify-between">
+
+                <div className="flex flex-1 flex-col justify-between p-7">
+
                   <div>
-                    <h3 className="mb-3 text-2xl font-bold">{project.title}</h3>
-                    <p className="mb-4 leading-relaxed text-[var(--muted)]">{project.desc}</p>
-                    <p className="mb-2 text-sm text-[var(--accent)] font-semibold">Tech: {project.tech}</p>
-                    <p className="mb-5 text-sm text-[var(--muted)] line-clamp-3">{project.caseStudy}</p>
+                    <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                      <span className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
+                        {project.category}
+                      </span>
+
+                      <span className="rounded-full border border-[var(--border)] px-3 py-1 text-xs text-[var(--muted)]">
+                        {project.status}
+                      </span>
+                    </div>
+
+                    <h3 className="mb-3 text-2xl font-bold">
+                      {project.title}
+                    </h3>
+
+                    <p className="mb-6 leading-relaxed text-[var(--muted)]">
+                      {project.desc}
+                    </p>
+
+                    <div className="mb-7 flex flex-wrap gap-2">
+                      {project.tech.map((technology) => (
+                        <span
+                          key={technology}
+                          className="rounded-full border border-[var(--border)] bg-[var(--tag-bg)] px-3 py-1 text-xs font-medium text-[var(--tag-text)]"
+                        >
+                          {technology}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                  <div className="flex flex-wrap gap-2 pt-2">
+
+                  <div className="flex flex-wrap gap-3">
                     <a
                       href={project.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="primary-button text-xs py-2 h-10 px-3"
+                      className="primary-button"
                     >
-                      GitHub <Github size={14} />
+                      <Github size={17} />
+                      View Repository
                     </a>
 
                     <button
                       type="button"
                       onClick={() => setSelectedProject(project)}
-                      className="secondary-button text-xs py-2 h-10 px-3"
+                      className="secondary-button"
                     >
                       Case Study
+                      <ArrowUpRight size={16} />
                     </button>
                   </div>
+
                 </div>
               </article>
             ))}
+
           </div>
         </div>
       </section>
+
+      <section
+        id="experience"
+        className="px-6 py-24"
+      >
+        <div className="reveal mx-auto max-w-6xl">
+
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.35em] text-[var(--accent)]">
+            Professional Experience
+          </p>
+
+          <h2 className="mb-4 text-4xl font-bold md:text-5xl">
+            Internship & Contributions
+          </h2>
+
+          <p className="mb-12 max-w-2xl text-[var(--muted)]">
+            Working with real products, collaborating with teams and
+            gaining practical software development experience.
+          </p>
+
+          <article className="card-surface p-7 md:p-9">
+
+            <div className="flex flex-wrap items-start justify-between gap-4">
+
+              <div>
+                <h3 className="text-2xl font-bold">
+                  MeshGuard Innovations
+                </h3>
+
+                <p className="mt-2 text-[var(--accent)] font-medium">
+                  Software Development Intern
+                </p>
+              </div>
+
+              <span className="rounded-full border border-[var(--border)] px-4 py-2 text-sm text-[var(--muted)]">
+                Internship
+              </span>
+
+            </div>
+
+            <p className="mt-6 max-w-3xl leading-relaxed text-[var(--muted)]">
+              Contributing to technology products and web development
+              initiatives, working across frontend engineering and
+              AI-related application interfaces.
+            </p>
+
+            <div className="mt-8 grid gap-6 md:grid-cols-2">
+
+              <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] p-5">
+
+                <h4 className="text-lg font-bold">
+                  Brand Website
+                </h4>
+
+                <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
+                  Contributed to the MeshGuard Innovations brand website,
+                  focusing on responsive UI development, product
+                  presentation and frontend improvements.
+                </p>
+
+                <p className="mt-4 text-xs font-semibold text-[var(--accent)]">
+                  React · Vite · CSS
+                </p>
+
+              </div>
+
+              <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] p-5">
+
+                <h4 className="text-lg font-bold">
+                  Reticent AI
+                </h4>
+
+                <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
+                  Contributed to an AI privacy application, working on
+                  chat interfaces, frontend integration and
+                  raw-versus-sanitized data presentation.
+                </p>
+
+                <p className="mt-4 text-xs font-semibold text-[var(--accent)]">
+                  React · Django · Python
+                </p>
+
+              </div>
+
+            </div>
+
+            <div className="mt-8 border-t border-[var(--border)] pt-6">
+
+              <p className="text-sm text-[var(--muted)]">
+                Focus: Frontend Engineering, AI Applications,
+                Product Development and Team Collaboration.
+              </p>
+
+            </div>
+
+          </article>
+
+        </div>
+      </section>
+
 
       <section className="px-6 py-24">
         <div className="reveal mx-auto grid max-w-6xl gap-8 md:grid-cols-3">
@@ -583,11 +722,11 @@ export default function Portfolio() {
             </div>
           </div>
         </div>
-        
-  )
-}
 
-<footer className="border-t border-[var(--border)] py-8 text-center text-sm text-[var(--muted)]">(c) 2026 Shantanu Mishra. Built with React, Tailwind CSS, and Vite.</footer>
+      )
+      }
+
+      <footer className="border-t border-[var(--border)] py-8 text-center text-sm text-[var(--muted)]">(c) 2026 Shantanu Mishra. Built with React, Tailwind CSS, and Vite.</footer>
     </div >
   );
 }
