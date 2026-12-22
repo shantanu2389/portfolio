@@ -22,7 +22,7 @@ const Linkedin = Globe;
 import heroPortfolio from "../assets/hero-portfolio.png";
 
 const githubUrl = "https://github.com/shantanu2389";
-const linkedinUrl ="https://www.linkedin.com/in/shantanu-mishra-/";
+const linkedinUrl = "https://www.linkedin.com/in/shantanu-mishra-/";
 const xUrl = "https://x.com/shantanu_m53836";
 
 const phrases = [
@@ -60,29 +60,42 @@ const techStack = [
   { name: "UI Design", icon: MonitorSmartphone },
 ];
 
+
 const projects = [
   {
-    title: "Birthday Surprise Website",
-    desc: "Interactive animated surprise website with cinematic transitions, playful effects, and memorable storytelling sections.",
-    tech: "React, Tailwind CSS, Vite",
-    demo: "https://example.com",
-    caseStudy: "A polished interactive landing page designed to surprise and delight while keeping the experience fast and responsive.",
+    title: "ERP Portal",
+    desc: "College management platform with student and teacher portals, attendance management, authentication and administrative workflows.",
+    tech: "Node.js, Prisma, PostgreSQL, Redis",
+    github: "https://github.com/shantanu2389/ERP",
+    caseStudy:
+      "Building an integrated college ERP platform to simplify student management, attendance tracking and academic workflows.",
   },
   {
-    title: "Portfolio Website",
-    desc: "Modern responsive portfolio with premium gradients, glassmorphism cards, and smooth reveals for a professional presence.",
-    tech: "React, Tailwind CSS, Vite",
-    demo: "https://example.com",
-    caseStudy: "Focused on clarity, strong visual hierarchy, and immersive micro-interactions to elevate the developer brand.",
+    title: "WORKPLUSE",
+    desc: "HRMS platform designed to manage employees, onboarding, attendance, payroll and organizational workflows.",
+    tech: "NestJS, PostgreSQL, Prisma, Redis",
+    github: "https://github.com/shantanu2389/workpulse",
+    caseStudy:
+      "Developing an employee management system with role-based access, employee accounts and attendance workflows.",
   },
   {
-    title: "Calculator App",
-    desc: "A clean calculator app with an accessible layout, simple interactions, and mobile-friendly behavior.",
-    tech: "React, JavaScript",
-    demo: "https://example.com",
-    caseStudy: "Designed to be lightweight, easy to use, and a practical example of modern React UI building blocks.",
+    title: "SmartWiFiGuard",
+    desc: "A Python-based application focused on WiFi monitoring and network security.",
+    tech: "Python",
+    github: "https://github.com/shantanu2389/SmartWifiGuard",
+    caseStudy:
+      "A practical software project exploring network monitoring and security using Python.",
+  },
+  {
+    title: "Solar System Project",
+    desc: "Interactive solar system visualization exploring 3D web experiences.",
+    tech: "Three.js, JavaScript",
+    github: "https://github.com/shantanu2389/solar-system-project",
+    caseStudy:
+      "An interactive visualization project focused on 3D rendering and web-based experiences.",
   },
 ];
+
 
 const stats = [
   { value: "10+", label: "Projects Built" },
@@ -384,13 +397,13 @@ export default function Portfolio() {
             <p className="mb-3 text-sm uppercase tracking-[0.35em] text-[var(--accent)] font-semibold">About Me</p>
             <h2 className="mb-5 text-4xl font-bold md:text-5xl">Learning, building, and polishing modern interfaces.</h2>
             <p className="text-lg leading-relaxed text-[var(--muted)]">
-  I'm Shantanu Mishra, a B.Tech Computer Science and Engineering
-  student and software developer interested in building practical
-  digital products. I work across frontend engineering, backend
-  development, APIs, database systems, and AI-related applications.
-  I enjoy solving real-world problems, exploring new technologies,
-  and continuously improving my software engineering skills.
-</p>
+              I'm Shantanu Mishra, a B.Tech Computer Science and Engineering
+              student and software developer interested in building practical
+              digital products. I work across frontend engineering, backend
+              development, APIs, database systems, and AI-related applications.
+              I enjoy solving real-world problems, exploring new technologies,
+              and continuously improving my software engineering skills.
+            </p>
             <ul className="mt-6 grid gap-3 text-[var(--text)]">{["Current focus: React ecosystem, modern UI patterns, and interactive design.", "Fun fact: I enjoy turning ideas into small, delightful experiences.", "Learning journey: from HTML/CSS basics to portfolio-grade interfaces and animation.", "Coding hours: focused practice, building projects and refining every detail."].map((item) => (<li key={item} className="rounded-xl border border-[var(--border)] bg-[var(--panel)] p-3">{item}</li>))}</ul>
           </article>
           <article id="stats-section" className="grid gap-6 md:grid-cols-2">{stats.map((stat, index) => (<div key={stat.label} className="reveal card-surface p-6" style={{ "--reveal-delay": `${index * 90}ms` }}><p className="text-4xl font-black text-[var(--accent)]">{stat.label === "Hours Coding" ? `${counts[1]}+` : stat.label === "Technologies" ? `${counts[2]}+` : stat.label === "Years Learning" ? `${counts[3]}+` : `${counts[0]}+`}</p><p className="mt-2 text-[var(--muted)]">{stat.label}</p></div>))}</article>
@@ -445,9 +458,22 @@ export default function Portfolio() {
                     <p className="mb-5 text-sm text-[var(--muted)] line-clamp-3">{project.caseStudy}</p>
                   </div>
                   <div className="flex flex-wrap gap-2 pt-2">
-                    <a href={project.demo} target="_blank" rel="noreferrer" className="primary-button text-xs py-2 h-10 px-3">Live Demo</a>
-                    <button type="button" onClick={() => setSelectedProject(project)} className="secondary-button text-xs py-2 h-10 px-3">Case Study</button>
-                    <a href={githubUrl} target="_blank" rel="noreferrer" className="secondary-button text-xs py-2 h-10 px-3">GitHub</a>
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="primary-button text-xs py-2 h-10 px-3"
+                    >
+                      GitHub <Github size={14} />
+                    </a>
+
+                    <button
+                      type="button"
+                      onClick={() => setSelectedProject(project)}
+                      className="secondary-button text-xs py-2 h-10 px-3"
+                    >
+                      Case Study
+                    </button>
                   </div>
                 </div>
               </article>
@@ -546,12 +572,22 @@ export default function Portfolio() {
             <div className="mt-6 flex flex-wrap gap-3">
               <a href={selectedProject.demo} target="_blank" rel="noreferrer" className="primary-button text-xs py-2 h-10 px-4">Live Demo</a>
               <a href={githubUrl} target="_blank" rel="noreferrer" className="secondary-button text-xs py-2 h-10 px-4">GitHub</a>
+              <a
+                href={selectedProject.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="primary-button text-xs py-2 h-10 px-4"
+              >
+                View Repository <Github size={15} />
+              </a>
             </div>
           </div>
         </div>
-      )}
+        
+  )
+}
 
-      <footer className="border-t border-[var(--border)] py-8 text-center text-sm text-[var(--muted)]">(c) 2026 Shantanu Mishra. Built with React, Tailwind CSS, and Vite.</footer>
-    </div>
+<footer className="border-t border-[var(--border)] py-8 text-center text-sm text-[var(--muted)]">(c) 2026 Shantanu Mishra. Built with React, Tailwind CSS, and Vite.</footer>
+    </div >
   );
 }
