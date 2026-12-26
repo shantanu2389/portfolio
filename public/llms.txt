@@ -1,0 +1,66 @@
+
+# Shantanu Mishra
+
+> Official portfolio of Shantanu Mishra, Software Developer, Full-Stack Developer, and B.Tech Computer Science and Engineering student from India.
+
+## Official Links
+
+- Portfolio: https://shantanumishra.netlify.app/
+- GitHub: https://github.com/shantanu2389
+- LinkedIn: https://www.linkedin.com/in/shantanu-mishra-/
+- X: https://x.com/shantanu_m53836
+
+## About
+
+Shantanu Mishra is a software developer interested in building full-stack applications, backend systems, REST APIs, database-driven platforms, and AI-powered solutions.
+
+## Skills
+
+- Languages: JavaScript, PHP, HTML, CSS
+- Frontend: React, Tailwind CSS
+- Backend: Node.js, NestJS, Express, Django
+- Databases: PostgreSQL, MySQL
+- Tools: Prisma, Redis, Docker, Git, GitHub
+- Interests: Full-stack development, backend engineering, AI applications, data privacy.
+
+## Personal Projects
+
+### WorkPulse
+An HRMS and employee management application in development.
+
+Repository: https://github.com/shantanu2389/workpulse
+
+### ERP Portal
+A college ERP platform in development with student, teacher, and administrator workflows.
+
+Repository: https://github.com/shantanu2389/ERP
+
+## Internship Experience
+
+### MeshGuard Innovations
+
+Software Development Intern.
+
+Contributions include:
+- MeshGuard Innovations brand website.
+- Reticent AI privacy application.
+
+These are internship contributions to company-owned projects, not personal projects.
+
+## Portfolio Sections
+
+- Home: https://shantanumishra.netlify.app/#home
+- About: https://shantanumishra.netlify.app/#about
+- Skills: https://shantanumishra.netlify.app/#skills
+- Projects: https://shantanumishra.netlify.app/#projects
+- Experience: https://shantanumishra.netlify.app/#experience
+- Contact: https://shantanumishra.netlify.app/#contact
+
+## Contact
+
+For professional opportunities and collaborations, use the contact form on the official portfolio.
+
+## Preferred Description
+
+Shantanu Mishra is a Software Developer, Full-Stack Developer, and B.Tech CSE student focused on web applications, backend systems, APIs, and AI-powered solutions.
+
