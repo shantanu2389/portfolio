@@ -521,7 +521,7 @@ nav > div:last-child.h-1 > div {
   color: var(--accent) !important;
 }
 
-#home > div > div:first-child > p:nth-of-type(2) {
+#home > div > div:first-child > p:nth-of-type(1) {
   margin: 0 !important;
   color: var(--accent-strong) !important;
   font-size: clamp(17px, 2vw, 22px) !important;
@@ -529,7 +529,7 @@ nav > div:last-child.h-1 > div {
   letter-spacing: -.025em;
 }
 
-#home > div > div:first-child > p:nth-of-type(3) {
+#home > div > div:first-child > p:nth-of-type(2) {
   max-width: 540px;
   margin-top: 20px !important;
   color: var(--muted) !important;
@@ -1955,5 +1955,148 @@ footer {
 
   nav a[aria-label="Go to home"] {
     font-size: 15px !important;
+  }
+}
+
+/* =========================================================
+   FINAL THEME OVERRIDE
+   Dark mode: original Deep Midnight theme (kept unchanged)
+   Light mode: clean Professional Blue + White theme
+   Keep this block at the very end of the stylesheet.
+========================================================= */
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* Clean white / cool-neutral surfaces */
+  --surface: #ffffff;
+  --surface-alt: #f5f7fa;
+  --panel: rgba(255, 255, 255, 0.96);
+
+  /* Professional graphite typography */
+  --text: #17202c;
+  --muted: #4f5b6b;
+  --subtle: #788494;
+
+  /* Neutral borders */
+  --border: rgba(23, 32, 44, 0.10);
+  --border-strong: rgba(23, 32, 44, 0.18);
+
+  /* Tags and form controls */
+  --tag-bg: #eef2f6;
+  --tag-text: #344154;
+  --input-bg: #ffffff;
+  --input-text: #17202c;
+
+  /* Blue accent */
+  --accent: #1f5aa6;
+  --accent-strong: #17467f;
+  --accent-soft: rgba(31, 90, 166, 0.09);
+
+  /* Buttons */
+  --button-bg: #1f5aa6;
+  --button-text: #ffffff;
+  --button-hover: #17467f;
+
+  /* Effects */
+  --shadow: 0 8px 24px rgba(23, 32, 44, 0.08);
+  --timeline-line: rgba(23, 32, 44, 0.14);
+
+  /* Consistent section accents */
+  --section-about: #1f5aa6;
+  --section-skills: #1f5aa6;
+  --section-projects: #1f5aa6;
+  --section-timeline: #1f5aa6;
+  --section-contact: #1f5aa6;
+}
+
+:root[data-theme="light"] body {
+  background: var(--surface);
+  color: var(--text);
+  cursor: auto;
+}
+
+:root[data-theme="light"] .particle-layer,
+:root[data-theme="light"] .blob,
+:root[data-theme="light"] .cursor,
+:root[data-theme="light"] #home::before {
+  display: none !important;
+}
+
+:root[data-theme="light"] h1,
+:root[data-theme="light"] h2,
+:root[data-theme="light"] h3,
+:root[data-theme="light"] h4,
+:root[data-theme="light"] h5,
+:root[data-theme="light"] h6 {
+  letter-spacing: -0.025em;
+}
+
+:root[data-theme="light"] #home h1 {
+  text-shadow: none;
+}
+
+:root[data-theme="light"] .card-surface,
+:root[data-theme="light"] .tilt-card,
+:root[data-theme="light"] .project-card,
+:root[data-theme="light"] .tech-chip {
+  background: var(--panel) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: none !important;
+}
+
+:root[data-theme="light"] .card-surface:hover,
+:root[data-theme="light"] .project-card:hover,
+:root[data-theme="light"] .tech-chip:hover,
+:root[data-theme="light"] #stats-section > div:hover {
+  border-color: var(--border-strong) !important;
+  box-shadow: var(--shadow) !important;
+}
+
+:root[data-theme="light"] .project-card:hover > div:first-child svg,
+:root[data-theme="light"] .tech-chip:hover svg {
+  transform: none;
+}
+
+:root[data-theme="light"] .primary-button,
+:root[data-theme="light"] .secondary-button {
+  border-radius: 9px !important;
+  box-shadow: none !important;
+}
+
+:root[data-theme="light"] .primary-button:hover,
+:root[data-theme="light"] .secondary-button:hover {
+  box-shadow: none !important;
+}
+
+:root[data-theme="light"] nav > div:last-child.h-1 > div {
+  box-shadow: none;
+}
+
+:root[data-theme="light"] .reveal {
+  transform: translateY(10px);
+}
+
+:root[data-theme="light"] .reveal.is-visible {
+  transform: none;
+}
+
+:root[data-theme="light"] .tilt-card::before,
+:root[data-theme="light"] .tilt-card::after,
+:root[data-theme="light"] .tilt-card .glow-ring,
+:root[data-theme="light"] .tech-chip::before {
+  display: none !important;
+}
+
+:root[data-theme="light"] a[href*="linkedin.com"]:hover {
+  color: #0a66c2 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme="light"] .reveal,
+  :root[data-theme="light"] .reveal:not(.is-visible) {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

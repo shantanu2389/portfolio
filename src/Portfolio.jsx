@@ -4,7 +4,6 @@ import {
   BriefcaseBusiness,
   Code2,
   Download,
-  GitFork,
   Globe,
   Mail,
   Menu,
@@ -17,8 +16,23 @@ import {
   X,
 } from "lucide-react";
 
-const Github = GitFork;
-const Linkedin = Globe;
+const Github = ({ size = 18, className }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+    <path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z" />
+  </svg>
+);
+
+const Linkedin = ({ size = 18, className }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+    <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z" />
+  </svg>
+);
+
+const XBrand = ({ size = 18, className }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+    <path d="M18.9 2H22l-6.78 7.75L23.2 22h-6.25l-4.9-7.43L5.55 22H2.4l7.25-8.29L1.8 2h6.4l4.43 6.77L18.9 2Zm-1.1 18h1.73L7.27 3.9H5.4L17.8 20Z" />
+  </svg>
+);
 import heroPortfolio from "../assets/hero-portfolio.png";
 
 const githubUrl = "https://github.com/shantanu2389";
@@ -103,7 +117,6 @@ export default function Portfolio() {
   const [githubProfile, setGithubProfile] = useState(null);
   const [typedText, setTypedText] = useState("");
   const [theme, setTheme] = useState("dark");
-  const [isLoaded, setIsLoaded] = useState(false);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [counts, setCounts] = useState([0, 0, 0, 0]);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -119,11 +132,6 @@ export default function Portfolio() {
     document.documentElement.classList.toggle("dark", theme === "dark");
     window.localStorage.setItem("portfolio-theme", theme);
   }, [theme]);
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => setIsLoaded(true), 900);
-    return () => window.clearTimeout(timer);
-  }, []);
 
   useEffect(() => {
     const updateProgress = () => {
@@ -296,14 +304,6 @@ export default function Portfolio() {
 
   return (
     <div className="min-h-screen scroll-smooth bg-[var(--surface)] font-sans text-[var(--text)]">
-      <div className="loader" aria-hidden="true" data-loaded={isLoaded}>
-        <div className="loader-shell">
-          <span className="loader-dot" />
-          <span className="loader-dot" />
-          <span className="loader-dot" />
-        </div>
-      </div>
-
       <div className="particle-layer" aria-hidden="true">
         {Array.from({ length: 18 }).map((_, index) => (
           <span key={index} className="particle" />
@@ -343,7 +343,6 @@ export default function Portfolio() {
       <section id="home" className="flex min-h-screen items-center justify-center px-6 py-24">
         <div className="grid w-full max-w-6xl items-center gap-14 pt-16 md:grid-cols-[1.05fr_0.95fr]">
           <div className="reveal">
-            <p className="mb-4 text-sm uppercase tracking-[0.35em] text-[var(--accent)] font-semibold">Available for freelance</p>
             <h1 className="mb-5 text-5xl font-black leading-tight md:text-7xl">Hi, I&apos;m <span className="text-[var(--accent)]">Shantanu Mishra</span></h1>
             <p className="text-xl font-semibold text-[var(--accent-strong)]">{typedText}<span className="animate-pulse">|</span></p>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-[var(--muted)]">I build full-stack applications, backend systems, APIs, and AI-powered solutions while creating modern, responsive user experiences.</p>
@@ -355,7 +354,7 @@ export default function Portfolio() {
                 rel="noreferrer"
                 className="secondary-button"
               >
-                <span className="social-in">in</span>
+                <Linkedin size={18} />
                 LinkedIn
               </a>
             </div>
@@ -666,7 +665,7 @@ export default function Portfolio() {
         <div className="reveal mx-auto max-w-4xl">
           <p className="mb-3 text-sm uppercase tracking-[0.35em] text-[var(--accent)] font-semibold">Contact</p>
           <h2 className="mb-6 text-4xl font-black md:text-5xl">Let&apos;s build something memorable</h2>
-          <p className="max-w-2xl text-lg leading-relaxed text-[var(--muted)]">Interested in collaboration, freelance work, or a polished frontend solution? Send a note and I&apos;ll reply soon.</p>
+          <p className="max-w-2xl text-lg leading-relaxed text-[var(--muted)]">Interested in collaborating on software projects or discussing an opportunity? Send a note and I&apos;ll reply soon.</p>
           <form className="mt-10 grid gap-5" onSubmit={handleContactSubmit} aria-label="Contact Shantanu">
             <div className="grid gap-5 md:grid-cols-2">
               <label className="form-field"><span>Name</span><input name="name" type="text" autoComplete="name" required /></label>
@@ -683,7 +682,7 @@ export default function Portfolio() {
                 rel="noreferrer"
                 className="secondary-button"
               >
-                <span className="social-x">𝕏</span>
+                <XBrand size={18} />
                 X / Twitter
               </a>
             </div>
